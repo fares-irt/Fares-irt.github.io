@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+<title>fares.irt - Fares Iraten</title>
+<meta name="description"
+content="fares.irt - Fares Iraten Web Developer from Algeria. Bac 2027, goal 14/20, future in Europe.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F3D3E">
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;
+text-decoration:none;font-family:"Poppins",sans-serif;
+scroll-behavior:smooth}
+body{background:#0F3D3E;color:#fff;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-thumb{background:#2DD4BF}
+
+/* NAVBAR */
+.header{position:sticky;top:0;z-index:999;
+background:#0F3D3E;padding:0 20px;
+border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{height:75px;max-width:1100px;margin:auto;
+display:flex;align-items:center;
+justify-content:space-between;position:relative}
+.logo{display:flex;align-items:center;gap:10px;
+font-weight:700;font-size:21px;color:#fff}
+.logo .c{width:44px;height:44px;background:#000;
+border-radius:50%;display:flex;align-items:center;
+justify-content:center;font-size:18px;font-weight:800;
+border-bottom:2px solid #2DD4BF;color:#2DD4BF}
+.logo span{color:#2DD4BF}
+.menu{display:flex;gap:18px;list-style:none}
+.menu a{color:#fff;font-size:13px;
+padding:6px 12px;border-radius:6px}
+.menu a:hover{background:#000}
+.nav-right{display:flex;align-items:center;gap:10px}
+.theme{width:40px;height:40px;background:#000;
+border-radius:50%;display:flex;align-items:center;
+justify-content:center;cursor:pointer;
+font-size:18px;border:none;color:#fff}
+.burger{display:none;width:40px;height:40px;
+background:#000;border:none;border-radius:50%;
+color:#fff;font-size:20px;cursor:pointer}
+
+/* HERO */
+.hero{min-height:620px;display:flex;
+align-items:center;justify-content:center;
+padding:50px 20px}
+.wrap{max-width:1100px;width:100%;display:grid;
+grid-template-columns:1.1fr 1fr;gap:30px;
+align-items:center}
+.hero h3{font-weight:400;font-size:16px}
+.hero h1{font-size:50px;line-height:1.1;margin:12px 0}
+.typing{font-size:22px;font-weight:600;
+line-height:1.4;min-height:90px;
+display:flex;flex-direction:column;
+margin-top:10px}
+.typing .typed{color:#2DD4BF;
+border-right:3px solid #2DD4BF;
+padding-right:4px;min-height:32px;
+display:inline-block}
+.hero p{font-size:14px;line-height:1.8;
+opacity:.92;margin-top:10px;max-width:480px}
+.social{display:flex;gap:12px;margin-top:22px}
+.social a{width:46px;height:46px;background:#000;
+border-radius:50%;display:flex;align-items:center;
+justify-content:center;color:#fff;
+font-size:22px;font-weight:700}
+.social a:hover{border:2px solid #2DD4BF}
+.btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{padding:0 22px;height:44px;background:#000;
+color:#fff;border:2px solid #000;
+font-weight:600;cursor:pointer;
+border-radius:8px;font-size:14px}
+.btn.green{background:#2DD4BF;color:#000;
+border-color:#2DD4BF}
+.imgBox{display:flex;justify-content:center}
+.imgCircle{width:310px;height:310px;background:#000;
+border-radius:50%;display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+font-size:115px;font-weight:800;
+border-bottom:5px solid #2DD4BF}
+.imgCircle small{font-size:18px;letter-spacing:5px;
+opacity:.7;margin-top:5px}
+.imgCircle .line{width:120px;height:3px;
+background:#2DD4BF;margin-top:10px}
+.stats{display:flex;gap:20px;margin-top:25px}
+.stat b{font-size:22px}
+.stat span{font-size:12px;opacity:.8;display:block}
+
+/* SECTIONS */
+.sec{max-width:1100px;margin:auto;
+padding:60px 20px;text-align:center}
+.sec h2{font-size:30px}
+.sec h2 span{color:#2DD4BF}
+.sec > p{font-size:14px;line-height:1.7;
+opacity:.9;margin-top:12px}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;
+gap:16px;margin-top:30px;text-align:left}
+.card{background:#000;padding:22px;
+border-radius:16px;transition:.3s}
+.card:hover{transform:translateY(-6px);
+border-color:#2DD4BF}
+.card h3{font-size:17px}
+.card p{font-size:13px;line-height:1.7;
+opacity:.85;margin-top:8px}
+.card .n{color:#2DD4BF;font-size:24px;
+font-weight:700;margin-bottom:8px}
+.bar{height:8px;background:#0F3D3E;
+border-radius:10px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;
+background:#2DD4BF;border-radius:10px}
+.tag{display:inline-block;background:#0F3D3E;
+color:#fff;font-size:11px;padding:4px 10px;
+border-radius:20px;margin:10px 5px 0 0}
+
+/* ACHIEVEMENTS */
+.achBox{background:#000;border-radius:24px;
+padding:30px;margin-top:30px;text-align:left;
+border:1px solid rgba(45,212,191,.3)}
+.achGrid{display:grid;grid-template-columns:1fr 1fr;
+gap:16px;margin-top:20px}
+.achCard{background:#0F3D3E;padding:20px;
+border-radius:16px}
+.achCard h3{font-size:16px}
+.achCard h3 b{color:#2DD4BF}
+.achCard p{font-size:13px;line-height:1.7;
+opacity:.9;margin-top:6px}
+.langs{display:flex;flex-wrap:wrap;
+gap:12px;margin-top:16px}
+.lang{background:#0F3D3E;padding:14px 16px;
+border-radius:18px;font-size:15px;
+font-weight:700;color:#fff;cursor:pointer;
+border:2px solid rgba(255,255,255,.15);
+display:flex;flex-direction:column;
+align-items:center;gap:4px;
+min-width:115px;text-align:center}
+.lang:hover{background:#2DD4BF;color:#000;
+transform:scale(1.05)}
+.lang small{display:block;font-size:12px;
+font-weight:400;color:#2DD4BF}
+.lang:hover small{color:#000}
+.journey{margin-top:20px;
+background:linear-gradient(90deg,#0F3D3E,#000);
+padding:18px;border-radius:14px;
+border-left:4px solid #2DD4BF}
+.journey .track{height:8px;background:#000;
+border-radius:10px;margin-top:12px;overflow:hidden}
+.journey .track i{display:block;height:100%;
+width:0;background:#2DD4BF;transition:width 1.5s}
+.ctaBox{margin-top:25px;background:#0F3D3E;
+padding:25px;border-radius:18px;text-align:center}
+.ctaBox h3{font-size:20px}
+.ctaBox p{font-size:13px;opacity:.85;
+margin-top:8px;line-height:1.6}
+.ctaBtns{display:flex;gap:12px;
+justify-content:center;flex-wrap:wrap;margin-top:18px}
+.ctaBtn{padding:12px 20px;border-radius:10px;
+font-weight:700;font-size:14px;border:none;cursor:pointer}
+.ctaBtn.fb{background:#1877F2;color:#fff}
+.ctaBtn.ig{background:#fff;color:#000}
+.ctaBtn.tt{background:#000;color:#fff;
+border:1px solid #fff}
+
+/* GOAL */
+.goalBox{background:#000;border-radius:24px;
+padding:30px;margin-top:30px;
+border:1px solid rgba(45,212,191,.3)}
+.goalSteps{display:grid;
+grid-template-columns:1fr 1fr 1fr 1fr;
+gap:12px;margin-top:22px}
+.goalStep{background:#0F3D3E;padding:18px;
+border-radius:14px}
+.goalStep b{font-size:28px;color:#2DD4BF;display:block}
+.goalStep span{font-size:13px;display:block;
+margin-top:6px;line-height:1.4}
+
+/* MODAL - مصحح بلا label */
+.modal{display:none;position:fixed;inset:0;
+background:rgba(0,0,0,.85);z-index:1000;
+align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modalBox{background:#000;width:100%;
+max-width:420px;padding:30px;border-radius:20px;
+border:2px solid #2DD4BF;position:relative}
+.modalBox h2{font-size:22px}
+.modalBox h2 span{color:#2DD4BF}
+.modalBox p{font-size:13px;opacity:.8;margin-top:6px}
+.modalBox input{width:100%;padding:13px;
+margin-top:12px;background:#0F3D3E;
+border:1px solid rgba(255,255,255,.15);
+border-radius:10px;color:#fff;outline:none}
+.modalBox input:focus{border-color:#2DD4BF}
+.modalBox button{width:100%;padding:13px;
+margin-top:16px;background:#2DD4BF;color:#000;
+font-weight:700;border:none;border-radius:10px;
+cursor:pointer;font-size:15px}
+.close{position:absolute;top:12px;right:15px;
+font-size:22px;cursor:pointer;
+background:none;border:none;color:#fff}
+.success{display:none;background:#0F3D3E;
+padding:12px;border-radius:10px;
+margin-top:12px;font-size:13px;text-align:center}
+.error{display:none;background:#3B1111;
+padding:12px;border-radius:10px;
+margin-top:12px;font-size:13px;
+text-align:center;color:#FFB3B3}
+.contactBox{background:#000;max-width:700px;
+margin:30px auto 0;padding:30px;
+border-radius:20px;text-align:left}
+.contactBox a{color:#fff;font-weight:600}
+.footer{padding:25px;text-align:center;
+font-size:13px;background:#000}
+.footer b{color:#2DD4BF}
+
+@media(max-width:800px){
+.burger{display:flex;align-items:center;
+justify-content:center}
+.menu{display:none;position:absolute;
+top:75px;left:0;right:0;background:#000;
+flex-direction:column;padding:15px;gap:5px;
+border-bottom:2px solid #2DD4BF}
+.menu.open{display:flex}
+.menu a{display:block;padding:12px;
+text-align:center;font-size:15px}
+.wrap{grid-template-columns:1fr;text-align:center}
+.hero p{margin:10px auto 0}
+.social,.btns,.stats{justify-content:center}
+.cards,.achGrid{grid-template-columns:1fr}
+.goalSteps{grid-template-columns:1fr 1fr}
+.hero h1{font-size:36px}
+.typing{font-size:20px;min-height:85px;
+align-items:center;text-align:center}
+.imgCircle{width:240px;height:240px;font-size:90px}
+.achBox{padding:20px}
+.lang{min-width:100px;flex:1}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<nav class="nav" aria-label="Main">
+<a href="#" class="logo" aria-label="Home">
+<span class="c">FI</span>fares<span>.irt</span>
+</a>
+<ul class="menu" id="menu">
+<li><a href="#">HOME</a></li>
+<li><a href="#about">ABOUT</a></li>
+<li><a href="#achievements">ACHIEVEMENTS</a></li>
+<li><a href="#skills">SKILLS</a></li>
+<li><a href="#projects">PROJECTS</a></li>
+<li><a href="#goal">GOAL</a></li>
+<li><a href="#contact">CONTACT</a></li>
+</ul>
+<div class="nav-right">
+<button class="theme" type="button">☀️</button>
+<button class="burger" type="button" id="burgerBtn">☰</button>
+</div>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="wrap">
+<div>
+<h3>Welcome to my digital space</h3>
+<h1>I'm Fares Iraten</h1>
+<div class="typing" aria-live="polite">
+<span>A Passionate</span>
+<span class="typed" id="type"></span>
+</div>
+<p>
+I'm a developer with medium skills,
+still growing and learning every day.
+This website is my first achievement.
+My goal is to get 14/20 in Bac 2027,
+choose Computer Science, and study in Europe.
+</p>
+<div class="social">
+<a href="https://www.facebook.com/share/1E7nKTaBz9/"
+target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+<a href="https://instagram.com/fares_irt"
+target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
+<a href="https://www.tiktok.com/@been.hub"
+target="_blank" rel="noopener noreferrer" aria-label="TikTok">♪</a>
+<a href="#" aria-label="GitHub">G</a>
+</div>
+<div class="btns">
+<button class="btn green" type="button" id="toAchievements">
+My Achievements 🏆
+</button>
+<button class="btn" type="button" id="toGoal">
+My Goal ↓
+</button>
+</div>
+<div class="stats">
+<div class="stat"><b>2027</b><span>Bac Year</span></div>
+<div class="stat"><b>14/20</b><span>My Target</span></div>
+<div class="stat"><b>Europe</b><span>My Destination</span></div>
+</div>
+</div>
+<div class="imgBox">
+<div class="imgCircle" role="img" aria-label="FI Logo">
+FI<small>FARES.IRT</small>
+<div class="line"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="about">
+<h2>About <span>Me</span></h2>
+<p>Bac 2027 Student • From Algeria • Future Developer in Europe</p>
+<div class="cards">
+<div class="card">
+<div class="n">01</div>
+<h3>Who I Am</h3>
+<p>Fares Iraten, student with a big dream.
+I love technology and building things people use.</p>
+</div>
+<div class="card">
+<div class="n">02</div>
+<h3>What I Do</h3>
+<p>I build websites with HTML & CSS,
+I learn JavaScript, and I improve every project.</p>
+</div>
+<div class="card">
+<div class="n">03</div>
+<h3>Where I Go</h3>
+<p>Bac 14/20 → Computer Science →
+Study in Europe → World-class programmer.</p>
+</div>
+</div>
+</section>
+
+<section class="sec" id="achievements">
+<h2>My <span>Achievements</span> 🏆</h2>
+<p>Not just code. Languages, school, experience.</p>
+<div class="achBox">
+<h3>🌍 I Speak <span style="color:#2DD4BF">4 Languages</span></h3>
+<div class="langs">
+<button class="lang" type="button" data-lang="arabic">
+🇩🇿 العربية
+<small>Native - الأم</small>
+</button>
+<button class="lang" type="button" data-lang="french">
+🇫🇷 Français
+<small>Very Good</small>
+</button>
+<button class="lang" type="button" data-lang="english">
+🇬🇧 English
+<small>Very Good</small>
+</button>
+<button class="lang" type="button" data-lang="kabyle">
+♓ Taqbaylit
+<small>Amazigh</small>
+</button>
+</div>
+<div class="achGrid">
+<div class="achCard">
+<h3>🎓 <b>My School Path</b></h3>
+<p>
+<b>مقبول / جيد</b> - مستوى ثابت.<br>
+✅ <b>Never repeated a year </b><br> 
+</p>
+</div>
+<div class="achCard">
+<h3>💻 <b>My Experience</b></h3>
+<p>
+لدي خبرة في <b>تطوير البرامج والمواقع</b>.<br>
+بناء مواقع كاملة من الصفر.<br> 
+</p>
+</div>
+</div>
+<div class="journey">
+<h3>🚀 In An Endless Journey Of Growth</h3>
+<p style="font-size:13px;opacity:.85;margin-top:6px">
+أنا في قيد التطور. كل يوم أتعلم شيئاً جديداً.
+</p>
+<div class="track"><i id="journeyBar"></i></div>
+<p style="font-size:12px;margin-top:8px">
+Progress: <b id="journeyText" style="color:#2DD4BF">Click Start →</b>
+</p>
+<button class="btn green" style="margin-top:12px" type="button" id="journeyBtn">
+▶ Start My Journey
+</button>
+</div>
+<div class="ctaBox">
+<h3>Want To Work With Me? 🤝</h3>
+<p>
+لأي رغبة في التعامل معي أو استغلال خبرتي، تواصل معي.<br>
+For any collaboration, contact me here:
+</p>
+<div class="ctaBtns">
+<button class="ctaBtn fb" type="button" data-link="facebook">
+Facebook ↗
+</button>
+<button class="ctaBtn ig" type="button" data-link="instagram">
+Instagram ↗
+</button>
+<button class="ctaBtn tt" type="button" data-link="tiktok">
+TikTok ↗
+</button>
+</div>
+<p style="margin-top:14px;font-size:12px;opacity:.7">
+Fast reply • Serious work • Fair price
+</p>
+</div>
+</div>
+</section>
+
+<section class="sec" id="skills">
+<h2>My <span>Skills</span></h2>
+<p>Medium skills, but growing every day.</p>
+<div class="cards">
+<div class="card">
+<div class="n">HTML</div>
+<h3>Structure - 80%</h3>
+<p>I build clean pages.</p>
+<div class="bar"><i style="width:80%"></i></div>
+</div>
+<div class="card">
+<div class="n">CSS</div>
+<h3>Design - 70%</h3>
+<p>I love premium layouts.</p>
+<div class="bar"><i style="width:70%"></i></div>
+</div>
+<div class="card">
+<div class="n">JS</div>
+<h3>JavaScript - 45%</h3>
+<p>Still learning.</p>
+<div class="bar"><i style="width:45%"></i></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="projects">
+<h2>My <span>Projects</span></h2>
+<p>This website is Project #01 - My first achievement.</p>
+<div class="cards">
+<div class="card">
+<div class="n">Project 01</div>
+<h3>fares.irt - Portfolio</h3>
+<p>My personal website.</p>
+<span class="tag">HTML</span>
+<span class="tag">CSS</span>
+<span class="tag">JavaScript</span>
+</div>
+<div class="card">
+<div class="n">Project 02</div>
+<h3>Coming Soon</h3>
+<p>Next project after Bac.</p>
+<span class="tag">Soon</span>
+</div>
+<div class="card">
+<div class="n">Project 03</div>
+<h3>Coming Soon</h3>
+<p>Europe Project.</p>
+<span class="tag">Soon</span>
+</div>
+</div>
+</section>
+
+<section class="sec" id="goal">
+<h2>My <span>Goal</span></h2>
+<p>Get 14 in Bac 2027, choose Computer Science,
+study in Europe, become a world-class programmer.</p>
+<div class="goalBox">
+<div class="goalSteps">
+<div class="goalStep"><b>14/20</b><span>Bac 2027</span></div>
+<div class="goalStep"><b>💻</b><span>Computer Science</span></div>
+<div class="goalStep"><b>🇪🇺</b><span>Study in Europe</span></div>
+<div class="goalStep"><b>🌍</b><span>World Programmer</span></div>
+</div>
+<p style="margin-top:22px;line-height:1.8">
+<b>This website is my first achievement, not my last.</b><br>
+هذا الموقع هو إنجازي الأول، وليس الأخير.
+</p>
+</div>
+</section>
+
+<section class="sec" id="contact">
+<h2>Join <span>fares.irt</span></h2>
+<p>Be part of my journey. Create your account:</p>
+<div style="margin-top:25px">
+<button class="btn green" style="height:52px;padding:0 30px;font-size:16px" type="button" id="openAccountBtn">
+✨ Create Account - انشئ حساب
+</button>
+</div>
+<div class="contactBox">
+<p>📘 Facebook:
+<a href="https://www.facebook.com/share/1E7nKTaBz9/"
+target="_blank" rel="noopener noreferrer">Fares Iraten</a>
+</p>
+<p style="margin-top:10px">📸 Instagram:
+<a href="https://instagram.com/fares_irt"
+target="_blank" rel="noopener noreferrer">@fares_irt</a>
+</p>
+<p style="margin-top:10px">🎵 TikTok:
+<a href="https://www.tiktok.com/@been.hub"
+target="_blank" rel="noopener noreferrer">@been.hub</a>
+</p>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+Made with ❤️ by <b>fares.irt</b> - Fares Iraten © 2026
+</footer>
+
+<!-- MODAL - بدون label نهائياً -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Create account">
+<div class="modalBox">
+<button class="close" type="button" id="closeModalBtn" aria-label="Close">✕</button>
+<h2>Create <span>Account</span></h2>
+<p>Join fares.irt - Be part of my journey 🚀</p>
+<form id="accountForm" novalidate>
+<input
+type="text"
+id="uName"
+placeholder="Your Name - اسمك"
+aria-label="Your Name"
+autocomplete="name"
+maxlength="50"
+required>
+<input
+type="email"
+id="uEmail"
+placeholder="Your Email - ايميلك"
+aria-label="Your Email"
+autocomplete="email"
+maxlength="100"
+required>
+<input
+type="password"
+id="uPass"
+placeholder="Password - كلمة السر (6+)"
+aria-label="Password"
+autocomplete="new-password"
+minlength="6"
+maxlength="50"
+required>
+<button type="submit" id="submitBtn">
+Create My Account →
+</button>
+</form>
+<div class="error" id="errorMsg"></div>
+<div class="success" id="successMsg"></div>
+<p style="text-align:center;margin-top:12px;font-size:11px">
+🔒 Secure: Password is never stored.
+</p>
+</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var LINKS = {
+facebook:"https://www.facebook.com/share/1E7nKTaBz9/",
+instagram:"https://instagram.com/fares_irt",
+tiktok:"https://www.tiktok.com/@been.hub"
+};
+var LANG_MSG = {
+arabic:"العربية - لغتي الأم ❤️",
+french:"Français - Très bien 🇫🇷",
+english:"English - Very Good 🇬🇧",
+kabyle:"Taqbaylit - Tamazight ♓"
+};
+function safeOpen(url){
+var a=document.createElement("a");
+a.href=url;
+a.target="_blank";
+a.rel="noopener noreferrer";
+document.body.appendChild(a);
+a.click();
+a.remove();
+}
+var words=[
+"Web Developer",
+"Growing Coder",
+"Bac 2027 Student",
+"Future Programmer",
+"Creative Coder"
+];
+var wi=0, ci=0, del=false;
+var el=document.getElementById("type");
+function typeLoop(){
+var w=words[wi];
+el.textContent=w.slice(0,ci);
+if(!del){
+ci++;
+if(ci>w.length){
+del=true;
+setTimeout(typeLoop,1300);
+return;
+}
+}else{
+ci--;
+if(ci===0){
+del=false;
+wi=(wi+1)%words.length;
+}
+}
+setTimeout(typeLoop,del?50:100);
+}
+typeLoop();
+
+var journeyBtn=document.getElementById("journeyBtn");
+journeyBtn.addEventListener("click",function(){
+var prog=0;
+var bar=document.getElementById("journeyBar");
+var txt=document.getElementById("journeyText");
+journeyBtn.disabled=true;
+var timer=setInterval(function(){
+prog+=10;
+bar.style.width=prog+"%";
+txt.textContent=prog+"% - Still Growing...";
+if(prog>=100){
+clearInterval(timer);
+txt.textContent="100% - Never Stops! ∞";
+journeyBtn.disabled=false;
+}
+},200);
+});
+
+document.getElementById("burgerBtn")
+.addEventListener("click",function(){
+document.getElementById("menu")
+.classList.toggle("open");
+});
+document.querySelectorAll("#menu a")
+.forEach(function(a){
+a.addEventListener("click",function(){
+document.getElementById("menu")
+.classList.remove("open");
+});
+});
+document.getElementById("toAchievements")
+.addEventListener("click",function(){
+document.getElementById("achievements")
+.scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("toGoal")
+.addEventListener("click",function(){
+document.getElementById("goal")
+.scrollIntoView({behavior:"smooth"});
+});
+document.querySelectorAll(".lang")
+.forEach(function(btn){
+btn.addEventListener("click",function(){
+alert(LANG_MSG[btn.dataset.lang]);
+});
+});
+document.querySelectorAll("[data-link]")
+.forEach(function(btn){
+btn.addEventListener("click",function(){
+safeOpen(LINKS[btn.dataset.link]);
+});
+});
+
+var modal=document.getElementById("modal");
+function openModal(){
+modal.classList.add("open");
+}
+function closeModal(){
+modal.classList.remove("open");
+}
+document.getElementById("openAccountBtn")
+.addEventListener("click",openModal);
+document.getElementById("closeModalBtn")
+.addEventListener("click",closeModal);
+modal.addEventListener("click",function(e){
+if(e.target===modal) closeModal();
+});
+document.addEventListener("keydown",function(e){
+if(e.key==="Escape") closeModal();
+});
+
+var form=document.getElementById("accountForm");
+var errorBox=document.getElementById("errorMsg");
+var successBox=document.getElementById("successMsg");
+function showError(msg){
+errorBox.textContent=msg;
+errorBox.style.display="block";
+successBox.style.display="none";
+}
+function showSuccess(msg){
+successBox.textContent=msg;
+successBox.style.display="block";
+errorBox.style.display="none";
+}
+form.addEventListener("submit",function(e){
+e.preventDefault();
+var name=document.getElementById("uName").value.trim();
+var email=document.getElementById("uEmail").value.trim();
+var pass=document.getElementById("uPass").value;
+if(name.length<2 || name.length>50){
+showError("Name must be 2-50 characters.");
+return;
+}
+if(/[<>"'\/\\]/.test(name)){
+showError("Name contains invalid characters.");
+return;
+}
+var emailPattern=/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+if(!emailPattern.test(email)){
+showError("Please enter a valid email.");
+return;
+}
+if(pass.length<6){
+showError("Password must be at least 6 characters.");
+return;
+}
+try{
+localStorage.setItem("fares_user_name",name);
+}catch(err){}
+showSuccess("Welcome "+name+"! Account created.");
+document.getElementById("uPass").value="";
+setTimeout(closeModal,2200);
+});
+})();
+</script>
+</body>
+</html>
